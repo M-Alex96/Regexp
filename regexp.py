@@ -27,13 +27,11 @@ def fix_contacts():
         phone = phone_formatter(row[5])
         email = row[6]
     
-        key = (lastname, firstname)
+        key = (lastname, firstname, surname)
         if key not in fixed_contacts:
             fixed_contacts[key] = [lastname, firstname, surname, organization, position, phone, email]
         else:
             doubles = fixed_contacts[key]
-            if surname and not doubles[2]:
-                doubles[2] = surname
             if organization and not doubles[3]:
                 doubles[3] = organization
             if position and not doubles[4]:
